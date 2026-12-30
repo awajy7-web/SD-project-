@@ -1,0 +1,22 @@
+# QA Test Results
+
+## Scope
+Validated the group-size boundary and the minimum-order status boundary using the supplied project test cases.
+
+## Test cases
+| ID | Input | Expected result | Result |
+|---|---|---|---|
+| TC1 | 6 people, 100 SAR | True | PASS |
+| TC2 | 7 people, 100 SAR | False | PASS |
+| TC3 | 99 SAR total | on_hold | PASS |
+| TC4 | 100 SAR total | ready | PASS |
+
+The parameterized suite also includes two normal baseline cases.
+
+## Execution
+Command: `python -m pytest -q`
+
+Result: `6 passed in 0.09s`
+
+## Findings
+No failing tests were observed against the supplied corrected rules. No new bug is claimed in this QA change.
