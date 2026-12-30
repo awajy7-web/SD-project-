@@ -2,32 +2,32 @@
 
 ## About
 
-Group Order Split helps online shoppers form valid group orders, share delivery costs equally, and put orders on hold if the total drops below 100 SAR.
+Group Order Split helps online shoppers check whether a shared order qualifies, split delivery costs equally and see when an order goes on hold.
 
 ## How to use it
 
-1. Check the number of people and order total using `can_create(people, total_sar)` in `rules.py`; an order needs 2–6 people and at least 100 SAR.
-2. Calculate each person's payment using `person_share(items_sar, delivery_sar, people)`; for example, 40 SAR in items plus 12 SAR delivery shared among 3 people costs 44 SAR.
-3. If someone leaves, check the new total with `order_status(total_sar)`; totals below 100 SAR are on hold, and totals of 100 SAR or more are ready.
+1. **Check the order.** Three shoppers have items worth 40, 59 and 21 SAR. In [rules.py](rules.py), `can_create(3, 120)` returns `True` because the group has 2 to 6 people and the total is at least 100 SAR.
+2. **Split the delivery fee.** A 12 SAR delivery fee costs each shopper 4 SAR. For the shopper with 40 SAR of items, `person_share(40, 12, 3)` returns `44.0`.
+3. **Recheck the total if someone leaves.** If the shopper with 21 SAR of items leaves, the total drops to 99 SAR. `order_status(99)` returns `"on_hold"`. At exactly 100 SAR, the order is `"ready"`.
+
+See the [requirements and examples](docs/requirements.md) and the [user stories and acceptance criteria](docs/problem-and-user-stories.md).
 
 ## How to add a change
 
-1. Create an issue and a personal branch from the issue; make and commit the change with a clear message.
-2. Open a pull request into `main`, complete the pull request template, and request a teammate's review.
-3. Have a teammate review and approve the pull request and merge it; never merge your own pull request.
+1. Open an issue and create a personal branch from `main` for that issue. Include your name in the branch name.
+2. Check your changes and commit them with a clear message. Open a pull request into `main`, fill in the [original template](.github/pull_request_template.md) and link the issue with `Closes #<issue-number>`.
+3. Ask a teammate to review your changes. Address their feedback, then have them approve and merge the pull request. Never merge your own pull request.
 
 ## Team
 
-Assigned project responsibilities:
+| Team member | Responsibilities |
+| --- | --- |
+| Taim Awaji | Software design, function contracts, bug fixes and the final release |
+| Yazan Al-Mansouri | Problem statement, user stories and acceptance criteria |
+| Belal Altaf | Functional requirements, non-functional requirements and README documentation |
+| Mohammed Al-Harbi | Test cases, bug reports, testing and retesting |
 
-- تيم عواجي — Design: modules, function contract, and bug fix
-- يزن المنصوري — Problem statement, user stories, and acceptance criteria
-- بلال الطف — Requirements and documentation (README)
-- محمد الحربي — Testing: test cases, bug detection, and re-test
-
-Other listed member:
-
-- غسان خبراني — Unable to participate (reported excuse); no tasks assigned.
+The workbook also lists Ghassan Khubrany without an assigned role. The [release readiness checklist](RELEASE_CHECKLIST.md) was contributed separately in [pull request #5](https://github.com/awajy7-web/SD-project-/pull/5).
 
 ## QA Verification
 
